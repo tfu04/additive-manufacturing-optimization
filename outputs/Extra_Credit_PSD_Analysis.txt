@@ -1,0 +1,145 @@
+================================================================================
+EXTRA CREDIT: PARTICLE SIZE DISTRIBUTION ANALYSIS
+================================================================================
+
+Report Generated: November 09, 2025 at 07:20:14
+
+Authors:
+- Tianqi Fu — tianqif2@illinois.edu  
+- Songyang Chen — sc165@illinois.edu  
+- Yixun Huang — yixunh2@illinois.edu
+
+================================================================================
+
+RESEARCH QUESTION
+--------------------------------------------------------------------------------
+
+Does the use of recycled powder affect the particle size distribution (PSD) 
+of the source powder?
+
+ANSWER: YES
+  ✓ 3 significant differences detected (D90, Span, Coarse%)
+  ✓ Recycled powder shows COARSER particle distribution
+  ✓ Large effect sizes (Cohen's d > 0.9)
+  ✓ Correlates with 124% increase in scrap rate
+
+
+1. KEY FINDINGS
+--------------------------------------------------------------------------------
+
+Sample Classification (CORRECTED):
+  • Virgin samples:    24 curves (dates: 07/25 - 08/16/2019)
+  • Recycled samples:  7 curves (dates: 08/28 - 09/06/2019)
+  ⚠ Classification by BUILD DATE, not filename
+
+
+2. SIGNIFICANT DIFFERENCES DETECTED
+--------------------------------------------------------------------------------
+
+  Metric 1: D90 (90th Percentile)
+    • Virgin:        41.21 ± 2.19 μm
+    • Recycled:      43.38 ± 2.36 μm
+    • Difference:    +2.17 μm (+5.3%)
+    • p-value:       0.0314 *
+    • Cohen's d:     0.951 (large effect)
+    ⚠ SIGNIFICANT - Recycled powder has more coarse particles
+
+  Metric 2: Span (Distribution Width)
+    • Virgin:        1.009 ± 0.025
+    • Recycled:      1.046 ± 0.025
+    • Difference:    +0.037 (+3.7%)
+    • p-value:       0.0015 **
+    • Cohen's d:     1.491 (large effect)
+    ⚠ SIGNIFICANT - Recycled powder has wider distribution
+
+  Metric 3: Coarse Percentage (>100 μm)
+    • Virgin:        3.58%
+    • Recycled:      5.28%
+    • Difference:    +1.70 pp (+47%)
+    • p-value:       0.0142 *
+    • Cohen's d:     1.014 (large effect)
+    ⚠ SIGNIFICANT - Nearly 50% more coarse particles
+
+
+3. INTERPRETATION
+--------------------------------------------------------------------------------
+
+Physical Mechanisms:
+  1. Particle agglomeration during thermal cycling
+     → Fine particles sinter together forming larger aggregates
+  2. Preferential loss of fines during sieving/handling
+  3. Spattering creates irregular large particles during melting
+
+Manufacturing Impact:
+  ⚠ Powder flowability degraded (coarser + wider distribution)
+  ⚠ Non-uniform packing density affects layer consistency
+  ⚠ Large particles cause recoater defects
+
+Correlation with Part Quality:
+  • PSD degradation: 3 significant metrics
+  • Scrap rate increase: 124% (10.95% → 24.49%)
+  • Causal chain: Coarser PSD → Poor spreading → Layer defects → Scrap
+
+
+4. STATISTICAL METHODOLOGY
+--------------------------------------------------------------------------------
+
+Tests Applied:
+  • Independent t-tests for each metric
+  • Kolmogorov-Smirnov test for distribution shape
+  • Cohen's d for effect size estimation
+  • Significance level: α = 0.05
+
+Metrics Calculated:
+  • D10, D50, D90: Particle size percentiles
+  • Span: (D90 - D10) / D50 (distribution width)
+  • Fines: Percentage < 20 μm
+  • Coarse: Percentage > 100 μm
+
+Sample Size:
+  • Virgin:    24 samples (adequate power for large effects)
+  • Recycled:  7 samples (limited power, but d > 0.9 detected)
+
+
+5. RECOMMENDATIONS
+--------------------------------------------------------------------------------
+
+  [HIGH] Powder Quality Control
+    → Establish acceptance criteria: Coarse% < 4.5%, D90 < 43 μm
+    → Sieve recycled powder through 100 μm screen before reuse
+    → Monitor D90 and Span every 5 builds
+
+  [MEDIUM] Recycling Strategy
+    → Mix 30-50% virgin with recycled powder
+    → Do NOT use 100% recycled for critical parts
+    → Implement powder refresh strategy
+
+  [LOW] Future Characterization
+    → SEM imaging for morphology analysis
+    → XRF for oxidation/contamination detection
+    → Hall flowmeter for flowability validation
+
+
+================================================================================
+FINAL ANSWER TO EXTRA CREDIT QUESTION
+================================================================================
+
+Question: Does the use of recycled powder affect the particle size 
+          distribution of the source powder?
+
+Answer:   YES. Recycled powder shows SIGNIFICANT PSD degradation with three
+          large, statistically significant differences:
+          
+          • D90 increased 5.3% (p=0.031, Cohen's d=0.951)
+          • Span widened 3.7% (p=0.002, Cohen's d=1.491)
+          • Coarse particles increased 47% (p=0.014, Cohen's d=1.014)
+          
+          This degradation correlates with 124% increase in scrap rate
+          (10.95% → 24.49%). Evidence suggests particle agglomeration
+          during thermal cycling causes selective coarsening.
+
+Confidence: HIGH - Robust statistical evidence despite limited sample size
+
+================================================================================
+END OF EXTRA CREDIT ANALYSIS
+================================================================================

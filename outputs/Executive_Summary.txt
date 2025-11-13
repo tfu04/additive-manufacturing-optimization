@@ -1,0 +1,143 @@
+================================================================================
+EXECUTIVE SUMMARY
+================================================================================
+
+Authors:
+- Tianqi Fu — tianqif2@illinois.edu  
+- Songyang Chen — sc165@illinois.edu  
+- Yixun Huang — yixunh2@illinois.edu
+
+================================================================================
+
+1. KEY PERFORMANCE METRICS
+--------------------------------------------------------------------------------
+
+  Total Parts Analyzed:        1,560
+  Conforming Parts:            1,283 (82.24%)
+  Scrapped Parts:              277 (17.76%)
+  Build Plates:                18
+  Date Range:                  08/05/2019 to 09/06/2019
+
+
+2. CONFIGURATION PERFORMANCE ANALYSIS
+--------------------------------------------------------------------------------
+
+  Configuration Ranking (by Scrap Rate):
+
+    6X6        | Virgin   | no TA   | Scrap:  6.48% | Throughput:  33.7 parts/plate
+    6X6TA      | Virgin   | with TA | Scrap:  9.26% | Throughput:  32.7 parts/plate
+    11X11TA    | Virgin   | with TA | Scrap: 12.14% | Throughput:  98.4 parts/plate
+    11X11TA    | Recycled | with TA | Scrap: 24.49% | Throughput:  84.6 parts/plate
+
+
+3. RECOMMENDED OPTIMAL CONFIGURATION
+--------------------------------------------------------------------------------
+
+  ✓ Layout:              11X11TA
+  ✓ Powder Type:         Virgin
+  ✓ Test Artifacts:      Include test artifacts
+
+  Expected Performance:
+    • Scrap Rate:        12.14%
+    • Parts per Plate:   112
+    • Conforming Parts:  98.4 per plate
+
+
+4. CRITICAL STATISTICAL FINDINGS
+--------------------------------------------------------------------------------
+
+  Spatial Effects:
+    • Edge positions:    20.33% scrap rate
+    • Center positions:  16.15% scrap rate
+    ⚠ Edge effect significant: 26% higher scrap rate
+
+  Powder Type Comparison:
+    • Virgin powder:     10.95% scrap rate
+    • Recycled powder:   24.49% scrap rate
+    • Difference:        13.54 percentage points
+    ⚠ Virgin powder performs better - quality vs cost tradeoff
+
+
+5. PRIMARY FAILURE MODES
+--------------------------------------------------------------------------------
+
+  Top 5 Parameters Causing Scrap:
+
+    1. B3_THICK4_WALL           :  123 failures ( 44.4% of scrap)
+    2. B3_THICK2_WALL           :  106 failures ( 38.3% of scrap)
+    3. B3_THICK1_WALL           :   93 failures ( 33.6% of scrap)
+    4. B3_THICK3_WALL           :   87 failures ( 31.4% of scrap)
+    5. B3_DATUM_B_LOC           :    8 failures (  2.9% of scrap)
+
+
+6. MACHINE LEARNING PREDICTIVE INSIGHTS
+--------------------------------------------------------------------------------
+
+  Top 10 Most Important Predictive Features:
+
+     7. BuildWeek                     : 0.3342
+     8. Powder_Virgin                 : 0.1693
+     1. RowID                         : 0.1378
+     3. DistanceFromCenter            : 0.1284
+     2. ColID                         : 0.0959
+     6. BuildDensity                  : 0.0693
+     9. HasTA                         : 0.0302
+     4. IsEdge                        : 0.0245
+     5. IsCorner                      : 0.0104
+
+
+7. PARTICLE SIZE DISTRIBUTION ANALYSIS
+--------------------------------------------------------------------------------
+
+  ⚠ 3 significant differences detected:
+
+    • D90            : Virgin=  41.21, Recycled=  43.38, p=0.0314
+    • Span           : Virgin=   1.01, Recycled=   1.05, p=0.0015
+    • Coarse_pct     : Virgin=   3.58, Recycled=   5.28, p=0.0142
+
+
+8. ACTIONABLE RECOMMENDATIONS
+--------------------------------------------------------------------------------
+
+  [HIGH] Primary Configuration
+      → Use 11X11TA layout with Virgin powder
+      ℹ Minimizes scrap rate to 12.14%
+
+  [MEDIUM] Spatial Optimization
+      → Avoid edge positions when possible
+      ℹ Edge scrap rate (20.33%) is 26% higher than center
+
+  [MEDIUM] Quality Control
+      → Implement statistical process control (SPC) on critical dimensions
+      ℹ Focus on parameters with highest failure rates
+
+
+9. ESTIMATED ECONOMIC IMPACT
+--------------------------------------------------------------------------------
+
+  Best Case Improvement:
+    • Scrap rate reduction:     12.35 percentage points
+    • From 24.49% to 12.14%
+
+  Production Impact (per 100 build plates):
+    • Additional conforming parts:  1383 parts
+    • Reduced waste:                12.3% material savings
+
+
+10. CONCLUSION
+--------------------------------------------------------------------------------
+
+  This comprehensive analysis of 18 build plates containing 1,560 parts
+  has identified optimal manufacturing parameters that minimize scrap rate
+  while maximizing throughput. The recommended configuration provides
+  statistically validated improvements in part quality and production efficiency.
+
+
+  Key Takeaways:
+    1. Use 11X11TA layout with Virgin powder
+    2. Monitor edge positions for quality degradation
+    3. Implement statistical process control on critical dimensions
+
+================================================================================
+END OF EXECUTIVE SUMMARY
+================================================================================
